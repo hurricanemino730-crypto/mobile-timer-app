@@ -1,5 +1,5 @@
 // キャッシュ名はアプリ更新時にバージョンを上げることで、古いキャッシュを破棄する
-const CACHE_VERSION = "v1";
+const CACHE_VERSION = "v2";
 const CACHE_NAME = `simple-timer-${CACHE_VERSION}`;
 
 const APP_SHELL = [
