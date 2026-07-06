@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>シンプルタイマー</title>
+<meta name="description" content="スマホのホーム画面に追加して使えるシンプルなタイマーPWAアプリ">
+
+<!-- PWA / ホーム画面追加 対応 -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0f19" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0b0f19" media="(prefers-color-scheme: light)">
+
+<!-- iOS Safari 対応 -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="タイマー">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="app-header">
+    <h1>タイマー</h1>
+    <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="テーマ切り替え">🌙</button>
+  </header>
+
+  <main class="main">
+
+    <!-- 円形プログレス + 残り時間表示 -->
+    <div class="timer-display" id="timerDisplay">
+      <svg class="progress-ring" viewBox="0 0 220 220">
+        <circle class="progress-ring__track" cx="110" cy="110" r="94"></circle>
+        <circle class="progress-ring__bar" id="progressBar" cx="110" cy="110" r="94"></circle>
+      </svg>
+      <div class="timer-center">
+        <div class="time-text" id="timeText">05:00</div>
+        <div class="status-label" id="statusLabel">準備完了</div>
+      </div>
+    </div>
+
+    <!-- プリセットボタン -->
+    <div class="presets" id="presets">
+      <button class="chip" data-seconds="60">1分</button>
+      <button class="chip" data-seconds="180">3分</button>
+      <button class="chip" data-seconds="300">5分</button>
+      <button class="chip" data-seconds="600">10分</button>
+      <button class="chip" data-seconds="900">15分</button>
+      <button class="chip" data-seconds="1800">30分</button>
+    </div>
+
+    <!-- カスタム時間設定 -->
+    <div class="custom-picker" id="customPicker">
+      <div class="picker-group">
+        <button class="stepper" data-unit="hours" data-step="1" aria-label="時間を増やす">+</button>
+        <div class="picker-value" id="hoursVal">00</div>
+        <button class="stepper" data-unit="hours" data-step="-1" aria-label="時間を減らす">−</button>
+        <span class="picker-label">時間</span>
+      </div>
+      <div class="picker-sep">:</div>
+      <div class="picker-group">
+        <button class="stepper" data-unit="minutes" data-step="1" aria-label="分を増やす">+</button>
+        <div class="picker-value" id="minutesVal">05</div>
+        <button class="stepper" data-unit="minutes" data-step="-1" aria-label="分を減らす">−</button>
+        <span class="picker-label">分</span>
+      </div>
+      <div class="picker-sep">:</div>
+      <div class="picker-group">
+        <button class="stepper" data-unit="seconds" data-step="1" aria-label="秒を増やす">+</button>
+        <div class="picker-value" id="secondsVal">00</div>
+        <button class="stepper" data-unit="seconds" data-step="-1" aria-label="秒を減らす">−</button>
+        <span class="picker-label">秒</span>
+      </div>
+    </div>
+
+    <!-- 操作ボタン -->
+    <div class="controls">
+      <button id="resetBtn" class="btn btn-secondary" type="button">リセット</button>
+      <button id="startPauseBtn" class="btn btn-primary" type="button">開始</button>
+    </div>
+
+    <button id="installBtn" class="install-btn" type="button" hidden>ホーム画面に追加する</button>
+    <p class="ios-hint" id="iosHint" hidden>Safariの共有ボタン <span aria-hidden="true">⬆️</span> から「ホーム画面に追加」を選ぶとアプリとして使えます。</p>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>画面ロックすると計測が止まる場合があります。計測中は画面を点けたままにすることをおすすめします。</p>
+  </footer>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
